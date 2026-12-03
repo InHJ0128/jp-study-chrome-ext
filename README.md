@@ -18,10 +18,11 @@ jp-study-chrome-ext/
 │   └── requirements.txt    # 파이썬 패키지 목록
 ├── chrome-ext-jp/          # 일본어 크롬 확장 프로그램
 └── chrome-ext-en/          # 영어 크롬 확장 프로그램
-
+```
 ---
 
 ##  다운로드 (Clone)
 ```bash
 git clone [https://github.com/InHJ0128/jp-study-chrome-ext.git](https://github.com/InHJ0128/jp-study-chrome-ext.git)
 cd jp-study-chrome-ext
+```
