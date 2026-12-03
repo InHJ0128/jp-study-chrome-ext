@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>내 일본어 단어장</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc; color: #0f172a; margin: 0; padding: 32px 20px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    input[type="text"] {
+      padding: 9px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;
+    }
+    button {
+      padding: 9px 14px; border: 1px solid #cbd5e1; background: #fff;
+      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;
+    }
+    button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    }
+    .word-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .word { font-size: 26px; font-weight: 700; }
+    .reading { font-size: 17px; color: #2563eb; font-weight: 600; }
+    .meaning { font-size: 18px; color: #0f172a; font-weight: 600; margin-bottom: 10px; }
+    .hide-reading .reading { visibility: hidden; }
+    .hide-meaning .meaning { visibility: hidden; }
+    .sentence { font-size: 15px; color: #334155; margin-bottom: 4px; }
+    .translation { font-size: 14px; color: #64748b; }
+    .meta { font-size: 12px; color: #94a3b8; margin-top: 8px; }
+    .del-btn { color: #dc2626; border-color: #fecaca; background: #fef2f2; flex-shrink: 0; }
+    .empty { text-align: center; color: #94a3b8; padding: 60px 0; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📖 내 일본어 단어장</h1>
+      <div class="controls">
+        <input type="text" id="search" placeholder="단어, 요미가나, 뜻 검색..." />
+        <button id="toggle-reading">요미가나 가리기</button>
+        <button id="toggle-meaning">뜻 가리기</button>
+      </div>
+    </header>
+    <div id="list"></div>
+  </div>
+  <script src="vocab.js"></script>
+</body>
+</html>
