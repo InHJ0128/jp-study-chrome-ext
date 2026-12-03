@@ -43,7 +43,6 @@
     }
     .jp-mini-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
 
-    /* 요미가나 고려한 넉넉한 줄 간격 + 더블클릭 드래그 방지 */
     .jp-reading {
       font-size: 20px; line-height: 2.45; margin-bottom: 12px;
       word-break: break-word; user-select: none; -webkit-user-select: none;
@@ -97,17 +96,34 @@
   vocabBtn.id = "jp-vocab-open-btn";
   vocabBtn.className = "jp-dock-btn";
   vocabBtn.textContent = "📖 단어장";
-  vocabBtn.addEventListener("click", () => chrome.runtime.sendMessage({ type: "OPEN_VOCAB" }));
+  vocabBtn.addEventListener("click", () => {
+    if (!chrome.runtime?.id) return alert("확장 프로그램이 업데이트되었습니다. 페이지를 새로고침(F5) 해주세요.");
+    chrome.runtime.sendMessage({ type: "OPEN_VOCAB" });
+  });
 
   const toggleBtn = document.createElement("button");
   toggleBtn.id = "jp-study-toggle-btn";
   toggleBtn.className = "jp-dock-btn";
   toggleBtn.textContent = "🇯🇵 공부 모드: OFF";
-  toggleBtn.addEventListener("click", () => {
-    studyMode = !studyMode;
+
+  function setJpStudyMode(on) {
+    studyMode = on;
     toggleBtn.textContent = studyMode ? "🇯🇵 공부 모드: ON" : "🇯🇵 공부 모드: OFF";
     toggleBtn.classList.toggle("on", studyMode);
     if (!studyMode) removePopup();
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    if (!chrome.runtime?.id) return alert("확장 프로그램이 업데이트되었습니다. 페이지를 새로고침(F5) 해주세요.");
+    setJpStudyMode(!studyMode);
+    if (studyMode) {
+      window.dispatchEvent(new CustomEvent("LANG_STUDY_MODE_ON", { detail: "jp" }));
+    }
+  });
+
+  // 영어 모드가 켜지면 일본어 모드는 자동 OFF
+  window.addEventListener("LANG_STUDY_MODE_ON", (e) => {
+    if (e.detail !== "jp" && studyMode) setJpStudyMode(false);
   });
 
   dock.appendChild(vocabBtn);
@@ -134,11 +150,12 @@
 
   function triggerPopAnim(el) {
     el.classList.remove("pop-anim");
-    void el.offsetWidth; // reflow
+    void el.offsetWidth;
     el.classList.add("pop-anim");
   }
 
   function toggleSaveWord(tokenEl, sentence, translation) {
+    if (!chrome.runtime?.id) return alert("페이지를 새로고침(F5) 해주세요.");
     const surface = tokenEl.dataset.surface;
     const lemma = tokenEl.dataset.lemma;
     const reading = tokenEl.dataset.reading;
@@ -150,7 +167,6 @@
       const list = store.jp_vocab_list;
       const idx = list.findIndex((item) => item.word === surface || (lemma && item.lemma === lemma));
 
-      // 이미 저장된 경우 -> 단어장에서 제거
       if (idx !== -1) {
         list.splice(idx, 1);
         chrome.storage.local.set({ jp_vocab_list: list }, () => {
@@ -160,7 +176,6 @@
         return;
       }
 
-      // 새로 저장 (원형 기준으로 뜻 번역)
       tokenEl.classList.add("saved");
       const queryWord = lemma || surface;
       showToast(`'${surface}' 저장 중...`);
@@ -190,6 +205,7 @@
   }
 
   function showPopup(rect, originalText) {
+    if (!chrome.runtime?.id) return;
     removePopup();
     popupEl = document.createElement("div");
     popupEl.id = "jp-study-popup";
@@ -214,7 +230,6 @@
 
       const { tokens, translation } = res.data;
 
-      // 현재 저장된 단어 목록을 불러와 이미 체크된 단어 표시
       chrome.storage.local.get({ jp_vocab_list: [] }, (store) => {
         const savedList = store.jp_vocab_list;
 
@@ -242,7 +257,6 @@
         const transBtn = popupEl.querySelector("#jp-trans-toggle");
         const closeBtn = popupEl.querySelector("#jp-popup-close");
 
-        // 형태소 토큰 렌더링
         tokens.forEach((t) => {
           const innerHtml =
             t.has_kanji && t.reading
@@ -300,7 +314,6 @@
           }
         });
 
-        // 요미가나 OFF 상태에서 한자 클릭 시 해당 단어만 표시
         readingBox.addEventListener("click", (e) => {
           const ruby = e.target.closest("ruby");
           if (ruby && readingBox.classList.contains("hide-rt")) {
