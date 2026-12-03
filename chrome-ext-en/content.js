@@ -89,17 +89,34 @@
   vocabBtn.id = "en-vocab-open-btn";
   vocabBtn.className = "en-dock-btn";
   vocabBtn.textContent = "📘 영어 단어장";
-  vocabBtn.addEventListener("click", () => chrome.runtime.sendMessage({ type: "OPEN_EN_VOCAB" }));
+  vocabBtn.addEventListener("click", () => {
+    if (!chrome.runtime?.id) return alert("확장 프로그램이 업데이트되었습니다. 페이지를 새로고침(F5) 해주세요.");
+    chrome.runtime.sendMessage({ type: "OPEN_EN_VOCAB" });
+  });
 
   const toggleBtn = document.createElement("button");
   toggleBtn.id = "en-study-toggle-btn";
   toggleBtn.className = "en-dock-btn";
   toggleBtn.textContent = "🇺🇸 영어 공부: OFF";
-  toggleBtn.addEventListener("click", () => {
-    studyMode = !studyMode;
+
+  function setEnStudyMode(on) {
+    studyMode = on;
     toggleBtn.textContent = studyMode ? "🇺🇸 영어 공부: ON" : "🇺🇸 영어 공부: OFF";
     toggleBtn.classList.toggle("on", studyMode);
     if (!studyMode) removePopup();
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    if (!chrome.runtime?.id) return alert("확장 프로그램이 업데이트되었습니다. 페이지를 새로고침(F5) 해주세요.");
+    setEnStudyMode(!studyMode);
+    if (studyMode) {
+      window.dispatchEvent(new CustomEvent("LANG_STUDY_MODE_ON", { detail: "en" }));
+    }
+  });
+
+  // 일본어 모드가 켜지면 영어 모드는 자동 OFF
+  window.addEventListener("LANG_STUDY_MODE_ON", (e) => {
+    if (e.detail !== "en" && studyMode) setEnStudyMode(false);
   });
 
   dock.appendChild(vocabBtn);
@@ -131,6 +148,7 @@
   }
 
   function toggleSaveWord(tokenEl, sentence, translation) {
+    if (!chrome.runtime?.id) return alert("페이지를 새로고침(F5) 해주세요.");
     const surface = tokenEl.dataset.surface;
     const lemma = tokenEl.dataset.lemma;
 
@@ -174,6 +192,7 @@
   }
 
   function showPopup(rect, originalText) {
+    if (!chrome.runtime?.id) return;
     removePopup();
     popupEl = document.createElement("div");
     popupEl.id = "en-study-popup";
