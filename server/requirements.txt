@@ -1,0 +1,22 @@
+# 웹 API 서버
+fastapi          # REST API 엔드포인트(/translate, /define 등) 구축 프레임워크
+uvicorn          # FastAPI 서버를 실행하는 경량 ASGI 웹 서버
+
+# AI 번역 엔진 (NLLB-200)
+ctranslate2      # 모델을 INT8로 경량화해 CPU에서 빠르게 번역 추론하는 엔진
+transformers     # Hugging Face 토크나이저(AutoTokenizer) 로드 및 모델 변환용
+sentencepiece    # NLLB-200 토크나이저가 문장을 토큰 단위로 쪼갤 때 필요한 라이브러리
+torch            # transformers 기반 모델 로드 및 CTranslate2 변환 시 필요한 딥러닝 프레임워크
+
+# 일본어 형태소 분석 (단어 분리·품사·원형 추출)
+fugashi          # 일본어 형태소 분석기 (MeCab 파이썬 래퍼)
+unidic-lite      # fugashi가 참조하는 경량 일본어 형태소 사전
+
+# 오프라인 일본어 사전 (다중 뜻 조회)
+jamdict          # 로컬 환경에서 일본어 사전(JMdict)을 검색하는 라이브러리
+jamdict-data     # jamdict에서 사용하는 오프라인 사전 DB 데이터
+
+# 이미지 OCR (사진 속 글자 인식)
+rapidocr-onnxruntime  # 이미지 내 글자 위치(좌표) 탐지 및 영어 OCR
+manga-ocr             # 일본어 전용 고정밀 OCR (한자·히라가나·세로쓰기)
+pillow                # 이미지 디코딩 및 크롭 처리
