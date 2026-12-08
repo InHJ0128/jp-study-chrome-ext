@@ -20,3 +20,4 @@ jamdict-data     # jamdict에서 사용하는 오프라인 사전 DB 데이터
 rapidocr-onnxruntime  # 이미지 내 글자 위치(좌표) 탐지 및 영어 OCR
 manga-ocr             # 일본어 전용 고정밀 OCR (한자·히라가나·세로쓰기)
 pillow                # 이미지 디코딩 및 크롭 처리
+wordninja             # 영어 띄어쓰기 복원 라이브러리
