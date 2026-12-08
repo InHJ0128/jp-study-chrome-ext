@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
   "name": "JP Study Helper (Local HF)",
-  "version": "2.0",
+  "version": "2.2",
   "description": "외부 API 없이 내 PC 로컬 허깅페이스 모델로 동작하는 일본어 요미가나/번역기",
-  "permissions": ["activeTab","storage"],
+  "permissions": ["activeTab", "storage"],
   "host_permissions": [
-  "https://jp-api.pansanpo.com/*"
-],
+    "<all_urls>"
+  ],
   "background": {
     "service_worker": "background.js"
   },
